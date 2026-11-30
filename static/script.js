@@ -134,7 +134,13 @@ function renderMaze() {
             wall.dataset.direction = dir; 
             
             // Her bestemmer vi at det er 15% sjanse for at en vegg blir hemmelig/gjennomsiktig!
-            if (Math.random() < 0.15) {
+             const isOuterWall =
+                (y === 0 && dir === "top") ||
+                (y === MAZE_SIZE - 1 && dir === "bottom") ||
+                (x === 0 && dir === "left") ||
+                (x === MAZE_SIZE - 1 && dir === "right");
+
+            if (!isOuterWall && Math.random() < 0.15) {
                 wall.className = `wall ${dir} secret`;
             } else {
                 wall.className = `wall ${dir}`;
