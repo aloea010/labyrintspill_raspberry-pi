@@ -230,3 +230,7 @@ body {
     transform: scale(1.15) !important;
     box-shadow: 0 0 20px rgba(76, 175, 80, 0.5) !important;
 }
+
+.wall.secret {
+    background-color: rgba(51, 51, 51, 0.25);
+}

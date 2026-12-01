@@ -127,27 +127,33 @@ function renderMaze() {
             cell.style.height = CELL_SIZE + "px";
 
             Object.entries(maze[y][x].walls).forEach(([dir, exists]) => {
-                 if (exists) {
-            const wall = document.createElement("div");
-            
-            // Vi lagrer retningen i en egen attributt så movePlayer kan lese den senere!
-            wall.dataset.direction = dir; 
-            
-            // Her bestemmer vi at det er 15% sjanse for at en vegg blir hemmelig/gjennomsiktig!
-             const isOuterWall =
-                (y === 0 && dir === "top") ||
-                (y === MAZE_SIZE - 1 && dir === "bottom") ||
-                (x === 0 && dir === "left") ||
-                (x === MAZE_SIZE - 1 && dir === "right");
+           if (exists) {
+                    const isDuplicateWall =
+                        (dir === "top" && y > 0) ||
+                        (dir === "left" && x > 0);
 
-            if (!isOuterWall && Math.random() < 0.15) {
-                wall.className = `wall ${dir} secret`;
-            } else {
-                wall.className = `wall ${dir}`;
-            }
-            
-            cell.appendChild(wall);
-        }
+                    if (isDuplicateWall) return;
+
+                    const wall = document.createElement("div");
+
+                    // Vi lagrer retningen i en egen attributt så movePlayer kan lese den senere!
+                    wall.dataset.direction = dir;
+
+                    // Her bestemmer vi at det er 15% sjanse for at en vegg blir hemmelig/gjennomsiktig!
+                    const isOuterWall =
+                        (y === 0 && dir === "top") ||
+                        (y === MAZE_SIZE - 1 && dir === "bottom") ||
+                        (x === 0 && dir === "left") ||
+                        (x === MAZE_SIZE - 1 && dir === "right");
+
+                    if (!isOuterWall && Math.random() < 0.15) {
+                        wall.className = `wall ${dir} secret`;
+                    } else {
+                        wall.className = `wall ${dir}`;
+                    }
+
+                    cell.appendChild(wall);
+                }
             });
 
             container.appendChild(cell);
