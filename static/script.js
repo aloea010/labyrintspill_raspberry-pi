@@ -392,3 +392,11 @@ async function saveScore(playerTime) {
         showLeaderboardScreen();
     }, 1000);
 }
+
+function goToStartMenu() {
+    document.getElementById("leaderboard-screen").style.display = "none";
+    document.getElementById("message").style.display = "none";
+    document.getElementById("display-name").style.display = "none";
+    document.getElementById("name-screen").style.display = "block";
+    document.getElementById("username-input").value = "";
+}
