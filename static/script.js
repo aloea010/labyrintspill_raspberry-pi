@@ -399,6 +399,16 @@ function goToStartMenu() {
     document.getElementById("leaderboard-screen").style.display = "none";
     document.getElementById("message").style.display = "none";
     document.getElementById("display-name").style.display = "none";
+    document.getElementById("timer").style.display = "none";
+    document.getElementById("maze-container").style.display = "none";
+    document.getElementById("controls").style.display = "none";
     document.getElementById("name-screen").style.display = "block";
     document.getElementById("username-input").value = "";
 }
+
+// Hindre at piltastene ruller siden opp og ned mens man spiller
+document.addEventListener("keydown", function(e) {
+    if (gameActive && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+        e.preventDefault();
+    }
+});
