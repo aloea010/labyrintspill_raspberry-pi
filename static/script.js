@@ -328,9 +328,11 @@ function saveName() {
         displayName.textContent = "Spiller: " + nameInput;
         displayName.style.display = "block"; // Viser navnet over mazen
         nameScreen.style.display = "none";   // Skjuler navneboksen så spillet kan starte
-        
+      document.getElementById("timer").style.display = "block";
+        document.getElementById("maze-container").style.display = "block";
+        document.getElementById("controls").style.display = "grid";
         // Sjakktrekket: Nå som navnet er lagret, starter vi selve spillet!
-        initGame(); 
+        initGame();
     } else {
         alert("Du må skrive inn et navn først");
     }

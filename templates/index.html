@@ -9,9 +9,18 @@
 <body>
 
 <!-- Legg dette rett over <div id="maze"> -->
-<div id="name-screen" style="text-align: center; margin-bottom: 15px;">
-    <input type="text" id="username-input" placeholder="Skriv navnet ditt her..." style="padding: 8px; border-radius: 5px; border: 1px solid #4caf50;">
-    <button onclick="saveName()" style="padding: 8px 15px; border-radius: 5px; background: #4caf50; color: white; border: none; cursor: pointer;">Start</button>
+<div id="name-screen" style="text-align: center; font-family: sans-serif; background: #222; color: #fff; padding: 35px 30px; border-radius: 12px; max-width: 400px; margin: 60px auto; border: 2px solid #4caf50; box-shadow: 0 8px 25px rgba(0,0,0,0.6);">
+    <h1 style="color: #4caf50; font-size: 28px; margin-top: 0; margin-bottom: 10px;">🧩 LABYRINTSPILL</h1>
+    <p style="color: #bbb; font-size: 15px; line-height: 1.5; margin-bottom: 25px;">
+        Finn veien ut før tiden renner ut! Se opp for de svakt gjennomsiktige veggene – dem kan du gå rett gjennom.
+    </p>
+    <div style="display: flex; justify-content: center; gap: 10px;">
+        <input type="text" id="username-input" placeholder="Skriv navnet ditt her..." style="padding: 10px 12px; font-size: 15px; border-radius: 5px; border: 1px solid #4caf50; background: #181818; color: #fff; flex: 1;">
+        <button onclick="saveName()" style="padding: 10px 20px; font-size: 15px; font-weight: bold; border-radius: 5px; background: #4caf50; color: white; border: none; cursor: pointer;">Start</button>
+    </div>
+    <p style="color: #777; font-size: 13px; margin-top: 20px; margin-bottom: 0;">
+        Styr med <b>Piltaster</b>, <b>WASD</b> eller skjermknappene
+    </p>
 </div>
 
 <!-- Her vil navnet ditt dukke opp over spillet -->
